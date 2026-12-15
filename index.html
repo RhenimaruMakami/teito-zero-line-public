@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ec">
+  <meta name="description" content="架空の地下鉄「帝都地下鉄第零号線」をめぐる24件の史料を、参考図とともに閲覧するデジタルアーカイブ。">
+  <title>帝都地下鉄第零号線｜第零号線関係資料綴</title>
+  <link rel="icon" href="./assets/archive.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="module" src="./assets/reader.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <img src="./assets/archive.svg" width="37" height="37" alt="">
+        <span>帝都地下鉄史料室<small>TEITO RAILWAY ARCHIVE</small></span>
+      </a>
+      <button type="button" class="about-link" id="open-about" aria-haspopup="dialog" aria-controls="about-dialog">
+        作品について<span aria-hidden="true">＋</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="site-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">第零号線関係資料綴</p>
+        <h1 id="site-title">帝都地下鉄第零号線</h1>
+        <p id="hero-details" class="collection-meta"><span>全五章・追録</span><span>全24資料</span><span>第八稿</span></p>
+      </div>
+      <div class="register" id="register">
+        <p>旧帝都高速度交通営団保管資料</p>
+        <dl>
+          <dt>整理</dt><dd>平成16年3月</dd>
+          <dt>追録</dt><dd>令和7年10月</dd>
+        </dl>
+      </div>
+      <button type="button" id="toggle-hero" class="hero-toggle" aria-expanded="true" aria-controls="hero-details register" hidden>
+        <span>表紙を畳む</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <nav class="chapter-nav" id="chapters" aria-label="章・追録で移動"></nav>
+    <div class="section-line">
+      <p id="chapter-position"></p>
+      <button type="button" id="open-reference" class="mobile-reference" aria-haspopup="dialog" aria-controls="reference-dialog" hidden>図版</button>
+      <button type="button" data-open-index class="text-button" aria-haspopup="dialog" aria-controls="index-dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18"/></svg>
+        資料目次
+      </button>
+    </div>
+    <div class="reader-layout">
+      <div class="reading-column">
+        <article id="document" aria-labelledby="document-title"></article>
+        <nav id="document-navigation" class="document-navigation" aria-label="前後の資料"></nav>
+      </div>
+      <aside class="reference-column" id="desktop-reference" aria-label="章内の資料と参照図面">
+        <nav id="chapter-list" aria-labelledby="chapter-list-title">
+          <h2 id="chapter-list-title">本章の資料</h2>
+          <ol id="chapter-documents"></ol>
+        </nav>
+        <div class="reference-card" id="reference-card" hidden>
+          <div class="reference-header">
+            <h2>参照図面</h2>
+            <div class="reference-choices" id="reference-choices" role="group" aria-label="図版を切り替える"></div>
+          </div>
+          <button type="button" class="diagram-sheet" id="expand-reference" aria-haspopup="dialog" aria-controls="reference-dialog">
+            <img id="reference-image" alt="">
+            <span>拡大して見る</span>
+          </button>
+          <p class="figure-title" id="reference-caption" aria-live="polite"></p>
+          <div id="reference-credits"></div>
+        </div>
+      </aside>
+    </div>
+    <noscript><p>資料を閲覧するには JavaScript を有効にしてください。</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>帝都地下鉄史料室</p>
+      <p>本サイトはフィクションです。掲載の資料と零号線は架空です。</p>
+    </div>
+  </footer>
+
+  <template id="figure-button">
+    <button type="button" class="figure-link" aria-haspopup="dialog" aria-controls="reference-dialog">
+      <span class="figure-sheet"></span>
+      <span class="figure-caption">
+        <b></b><span class="figure-name">図版を開く</span>
+        <span class="figure-action">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5M8 5v6M5 8h6"/></svg>
+          <span>開く</span>
+        </span>
+      </span>
+    </button>
+  </template>
+  <dialog id="index-dialog" aria-labelledby="index-title">
+    <div class="dialog-bar"><h2 id="index-title">資料目次</h2><button type="button" class="close-button" aria-label="資料目次を閉じる" autofocus>×</button></div>
+    <nav id="index-content" class="index-content" aria-label="全資料"></nav>
+  </dialog>
+  <dialog id="reference-dialog" aria-labelledby="reference-dialog-title">
+    <div class="dialog-bar"><h2 id="reference-dialog-title">参考図</h2><button type="button" class="close-button" aria-label="参考図を閉じる" autofocus>×</button></div>
+    <div class="viewer-controls">
+      <select id="viewer-select" aria-label="図版を切り替える"></select>
+      <button type="button" id="zoom-out" aria-label="縮小">−</button>
+      <output id="zoom-level" aria-label="表示倍率"></output>
+      <button type="button" id="zoom-in" aria-label="拡大">＋</button>
+      <button type="button" id="zoom-reset" aria-label="全体表示にリセット">全体表示</button>
+    </div>
+    <div id="viewer-stage" tabindex="0" role="group" aria-label="図版。拡大後はドラッグまたは矢印キーで移動できます">
+      <img id="viewer-image" alt="" draggable="false">
+    </div>
+    <div id="viewer-choices" class="reference-choices" role="group" aria-label="図版を切り替える"></div>
+    <div id="viewer-credits"></div>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-bar"><h2 id="about-title">作品について</h2><button type="button" class="close-button" aria-label="説明を閉じる" autofocus>×</button></div>
+    <p class="notice">本サイトはフィクションです。掲載の資料と零号線は架空です。</p>
+    <div id="manuscript-introduction" class="about-content manuscript"></div>
+  </dialog>
+</body>
+</html>
